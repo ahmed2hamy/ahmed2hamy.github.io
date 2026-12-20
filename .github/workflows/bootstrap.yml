@@ -1,0 +1,28 @@
+name: bootstrap
+on: workflow_dispatch
+permissions:
+  contents: write
+  pages: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble site and push
+        run: |
+          cat site.part* > site.zip
+          unzip -q site.zip
+          rm -rf site.zip site.part*
+          cp -a portfolio-v2/. .
+          rm -rf portfolio-v2
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish portfolio site"
+          git push
+      - name: Enable Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST repos/${{ github.repository }}/pages -f "source[branch]=main" -f "source[path]=/" || true
+          gh api -X POST repos/${{ github.repository }}/pages/builds || true
