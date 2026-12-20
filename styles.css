@@ -557,3 +557,9 @@ html[data-theme=dark] header.topnav{background:color-mix(in srgb,#0B0C09 66%,tra
 .colink::after{content:" ↗";font-size:.6em;color:var(--accent);vertical-align:.35em}
 .colink:hover{color:var(--accent)}
 .callme{margin:14px 0 0;color:var(--muted)}.callme a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+.callme{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.callme svg,.social a svg{width:1.25em;height:1.25em;fill:currentColor;flex:none}
+.social a svg{margin-right:6px;vertical-align:-.25em}
+.band .callme,.band .callme a{color:inherit}
+.band .callme a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
